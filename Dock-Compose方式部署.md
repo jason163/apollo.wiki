@@ -8,7 +8,9 @@ eureka.instance.ip-address: ${instance_ip},这样主要解决了apollo-client无
 以下是通过Docker-compose 部署脚本
 
 ***
-
+Dock-Compose方式部署
+`version: '2'`
+`version: '2'`
 version: '2'
 services:
   apollo-config:
@@ -17,9 +19,9 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - spring_datasource_url=jdbc:mysql://X.X.X.X:3306/ApolloConfigDB?characterEncoding=utf8&useSSL=false
-      - spring_datasource_username=*****
-      - spring_datasource_password=*****
+      - spring_datasource_url=jdbc:mysql://192.168.60.27:3306/ApolloConfigDB?characterEncoding=utf8&useSSL=false
+      - spring_datasource_username=root
+      - spring_datasource_password=123456
       - dev_meta=http://192.168.60.60:8080
       - fat_meta=http://192.168.60.60:8080
       - uat_meta=http://192.168.60.60:8080
@@ -37,9 +39,9 @@ services:
     volumes:
       - /tmp/logs:/opt/logs
     environment:
-      - spring_datasource_url=jdbc:mysql://X.X.X.X:3306/ApolloConfigDB?characterEncoding=utf8&useSSL=false
-      - spring_datasource_username=*****
-      - spring_datasource_password=*****
+      - spring_datasource_url=jdbc:mysql://192.168.60.27:3306/ApolloConfigDB?characterEncoding=utf8&useSSL=false
+      - spring_datasource_username=root
+      - spring_datasource_password=123456
       - dev_meta=http://192.168.60.60:8080
       - fat_meta=http://192.168.60.60:8080
       - uat_meta=http://192.168.60.60:8080
@@ -53,9 +55,9 @@ services:
     ports:
       - "8081:8080"
     environment:
-      - spring_datasource_url=jdbc:mysql://X.X.X.X:3306/ApolloConfigDB?characterEncoding=utf8&useSSL=false
-      - spring_datasource_username=*****
-      - spring_datasource_password=*****
+      - spring_datasource_url=jdbc:mysql://192.168.60.27:3306/ApolloPortalDB?characterEncoding=utf8&useSSL=false
+      - spring_datasource_username=root
+      - spring_datasource_password=123456
       - dev_meta=http://192.168.60.60:8080
       - uat_meta=http://192.168.60.60:8080
       - fat_meta=http://192.168.60.60:8080
