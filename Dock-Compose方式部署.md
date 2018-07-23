@@ -6,6 +6,9 @@ eureka.instance.ip-address: ${instance_ip},这样主要解决了apollo-client无
 * 修改apollo-portal中的meta_server只能通过配置文件配置或者Java 启动参数获取，无法直接通过环境变量，所以通过容器部署时无法通过环境变量获取正常meta_server，默认meta_server=localhost:8080;有两种方式1：修改源码使支持环境变量；2：修改启动脚本，通过环境变量获取启动参数从而正确获取meta_server地址。本文采取第二种方式
 
 以下是通过Docker-compose 部署脚本
+
+***
+
 version: '2'
 services:
   apollo-config:
