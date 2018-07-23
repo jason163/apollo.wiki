@@ -9,62 +9,61 @@ eureka.instance.ip-address: ${instance_ip},这样主要解决了apollo-client无
 
 ***
 Dock-Compose方式部署
+
 `version: '2'`
-`version: '2'`
-version: '2'
-services:
-  apollo-config:
-    image: apollo-configservice
-    container_name: apollo-configservice-test
-    ports:
-      - "8080:8080"
-    environment:
-      - spring_datasource_url=jdbc:mysql://192.168.60.27:3306/ApolloConfigDB?characterEncoding=utf8&useSSL=false
-      - spring_datasource_username=root
-      - spring_datasource_password=123456
-      - dev_meta=http://192.168.60.60:8080
-      - fat_meta=http://192.168.60.60:8080
-      - uat_meta=http://192.168.60.60:8080
-      - lpt_meta=http://192.168.60.60:8080
-      - pro_meta=http://192.168.60.60:8080
-      - apollo_profile=github
-      - registry_ip=192.168.60.60
-    volumes:
-      - /tmp/logs:/opt/logs
-  apollo-admin:
-    image: apollo-adminservice
-    container_name: apollo-adminservice-test
-    ports:
-      - "8090:8090"
-    volumes:
-      - /tmp/logs:/opt/logs
-    environment:
-      - spring_datasource_url=jdbc:mysql://192.168.60.27:3306/ApolloConfigDB?characterEncoding=utf8&useSSL=false
-      - spring_datasource_username=root
-      - spring_datasource_password=123456
-      - dev_meta=http://192.168.60.60:8080
-      - fat_meta=http://192.168.60.60:8080
-      - uat_meta=http://192.168.60.60:8080
-      - lpt_meta=http://192.168.60.60:8080
-      - pro_meta=http://192.168.60.60:8080
-      - apollo_profile=github
-      - registry_ip=192.168.60.60
-  apollo-portal:
-    image: apollo-portal
-    container_name: apollo-portal-test
-    ports:
-      - "8081:8080"
-    environment:
-      - spring_datasource_url=jdbc:mysql://192.168.60.27:3306/ApolloPortalDB?characterEncoding=utf8&useSSL=false
-      - spring_datasource_username=root
-      - spring_datasource_password=123456
-      - dev_meta=http://192.168.60.60:8080
-      - uat_meta=http://192.168.60.60:8080
-      - fat_meta=http://192.168.60.60:8080
-      - lpt_meta=http://192.168.60.60:8080
-      - pro_meta=http://192.168.60.60:8080
-      - apollo_profile=github,auth
-    volumes:
-      - /tmp/logs:/opt/logs
+`services:`
+  `apollo-config:`
+    `image: apollo-configservice`
+    `container_name: apollo-configservice-test`
+    `ports:`
+      `- "8080:8080"`
+    `environment:`
+      `- spring_datasource_url=jdbc:mysql://x.x.x.x:3306/ApolloPortalDB?characterEncoding=utf8&useSSL=false`
+      `- spring_datasource_username=***`
+      `- spring_datasource_password=***`
+      `- dev_meta=http://192.168.60.60:8080`
+      `- fat_meta=http://192.168.60.60:8080`
+      `- uat_meta=http://192.168.60.60:8080`
+      `- lpt_meta=http://192.168.60.60:8080`
+      `- pro_meta=http://192.168.60.60:8080`
+      `- apollo_profile=github`
+      `- registry_ip=192.168.60.60`
+    `volumes:`
+      `- /tmp/logs:/opt/logs`
+  `apollo-admin:`
+    `image: apollo-adminservice`
+    `container_name: apollo-adminservice-test`
+    `ports:`
+      `- "8090:8090"`
+    `volumes:`
+      `- /tmp/logs:/opt/logs`
+    `environment:`
+      `- spring_datasource_url=jdbc:mysql://x.x.x.x:3306/ApolloPortalDB?characterEncoding=utf8&useSSL=false`
+      `- spring_datasource_username=***`
+      `- spring_datasource_password=***`
+      `- dev_meta=http://192.168.60.60:8080`
+      `- fat_meta=http://192.168.60.60:8080`
+      `- uat_meta=http://192.168.60.60:8080`
+      `- lpt_meta=http://192.168.60.60:8080`
+      `- pro_meta=http://192.168.60.60:8080`
+      `- apollo_profile=github`
+      `- registry_ip=192.168.60.60`
+  `apollo-portal:`
+    `image: apollo-portal`
+    `container_name: apollo-portal-test`
+    `ports:`
+      `- "8081:8080"`
+    `environment:`
+      `- spring_datasource_url=jdbc:mysql://x.x.x.x:3306/ApolloPortalDB?characterEncoding=utf8&useSSL=false`
+      `- spring_datasource_username=***`
+      `- spring_datasource_password=***`
+      `- dev_meta=http://192.168.60.60:8080`
+      `- uat_meta=http://192.168.60.60:8080`
+      `- fat_meta=http://192.168.60.60:8080`
+      `- lpt_meta=http://192.168.60.60:8080`
+      `- pro_meta=http://192.168.60.60:8080`
+      `- apollo_profile=github,auth`
+    `volumes:`
+      `- /tmp/logs:/opt/logs`
 
 以上所有修改都能正常运行并测试通过
