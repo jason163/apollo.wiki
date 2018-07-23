@@ -11,7 +11,6 @@ eureka.instance.ip-address: ${instance_ip},这样主要解决了apollo-client无
 Dock-Compose方式部署
 
 `version: '2'`
-
 `services:`
   `apollo-config:`
     `image: apollo-configservice`
